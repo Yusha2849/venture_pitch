@@ -1,0 +1,6 @@
+{
+  "name": "VenturePitch",
+  "description": "A premium, investor-grade startup pitch platform connecting ambitious entrepreneurs with active investors via curated video discovery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

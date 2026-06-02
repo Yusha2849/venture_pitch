@@ -1,0 +1,186 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Represents verified system users which can be Entrepreneurs, Investors, or Admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique system generated UUID matching Auth UID" },
+        "email": { "type": "string", "description": "The email of the user" },
+        "role": { "type": "string", "enum": ["entrepreneur", "investor", "admin"] },
+        "fullName": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "bio": { "type": "string" },
+        "isVerified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "email", "role", "fullName", "isVerified", "createdAt"]
+    },
+    "Startup": {
+      "title": "Startup Information",
+      "description": "Startups registered by founders/entrepreneurs seeking funding.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "founderId": { "type": "string" },
+        "companyName": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "industry": { "type": "string" },
+        "description": { "type": "string" },
+        "website": { "type": "string" },
+        "location": { "type": "string" },
+        "teamMembers": { "type": "array" },
+        "fundingGoal": { "type": "number" },
+        "equityOffered": { "type": "number" },
+        "currentTraction": { "type": "string" },
+        "revenueStage": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "views": { "type": "number" },
+        "saves": { "type": "number" },
+        "featured": { "type": "boolean" }
+      },
+      "required": ["id", "founderId", "companyName", "industry", "description", "fundingGoal", "equityOffered", "status", "createdAt", "views", "saves"]
+    },
+    "StartupVideo": {
+      "title": "Startup Pitch Video",
+      "description": "3-minute pitch video uploads and metadata bound to startups.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "startupId": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "duration": { "type": "number" },
+        "views": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "title": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "startupId", "videoUrl", "status", "title", "createdAt"]
+    },
+    "PitchDeck": {
+      "title": "Pitch Deck File",
+      "description": "Startup pitch presentation files.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "startupId": { "type": "string" },
+        "deckUrl": { "type": "string" },
+        "deckName": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "startupId", "deckUrl", "deckName", "status", "createdAt"]
+    },
+    "InvestorInterest": {
+      "title": "Investor Interest Submission",
+      "description": "Explicit connect and financing requests sent by registered investors to founders.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "investorId": { "type": "string" },
+        "startupId": { "type": "string" },
+        "message": { "type": "string" },
+        "amountProposed": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "contacted", "funded", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "investorId", "startupId", "message", "amountProposed", "status", "createdAt"]
+    },
+    "Message": {
+      "title": "Startup Message thread",
+      "description": "Chat details between startups founders and investors.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "senderId": { "type": "string" },
+        "receiverId": { "type": "string" },
+        "startupId": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "read": { "type": "boolean" }
+      },
+      "required": ["id", "senderId", "receiverId", "startupId", "text", "createdAt", "read"]
+    },
+    "Watchlist": {
+      "title": "Investor Watchlist",
+      "description": "Starups saved by active investors.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "investorId": { "type": "string" },
+        "startupId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "investorId", "startupId", "createdAt"]
+    },
+    "Notification": {
+      "title": "System Notification",
+      "description": "Notifications pushed to founders or investors about live messages and feedback.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "message", "read", "createdAt"]
+    },
+    "AdminLog": {
+      "title": "Admin Event Log",
+      "description": "Auditable platform moderation events written by system administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "adminId": { "type": "string" },
+        "adminName": { "type": "string" },
+        "action": { "type": "string" },
+        "targetId": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "adminId", "adminName", "action", "targetId", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "User",
+      "description": "Collection of standard users keyed by user ID."
+    },
+    "startups": {
+      "schema": "Startup",
+      "description": "Collection of registered startups seeking capital investments."
+    },
+    "startup_videos": {
+      "schema": "StartupVideo",
+      "description": "3-minute startup video metadata records."
+    },
+    "pitch_decks": {
+      "schema": "PitchDeck",
+      "description": "Uploaded slide pitch deck links."
+    },
+    "investor_interest": {
+      "schema": "InvestorInterest",
+      "description": "Financing proposals submitted by validated user investors."
+    },
+    "messages": {
+      "schema": "Message",
+      "description": "Founders & Investors instant messaging logs."
+    },
+    "watchlists": {
+      "schema": "Watchlist",
+      "description": "Investor watches saved to custom list feeds."
+    },
+    "notifications": {
+      "schema": "Notification",
+      "description": "User specific action alerts."
+    },
+    "admin_logs": {
+      "schema": "AdminLog",
+      "description": "Auditable event records of administrative operations."
+    }
+  }
+}
